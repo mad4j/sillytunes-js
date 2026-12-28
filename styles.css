@@ -32,13 +32,15 @@
 
 [hidden] { display: none !important; }
 
-/* The page fills exactly the viewport: the grid shrinks instead of scrolling. */
+/* The page fills exactly the viewport: the grid shrinks instead of scrolling.
+   Pinned to the edges because, on some phones, viewport units (vh, dvh) can
+   be taller than the visible area, e.g. after a reload. */
 body {
+  position: fixed;
+  inset: 0;
   display: flex;
   flex-direction: column;
   margin: 0;
-  height: 100vh;
-  height: 100dvh;
   background: var(--surface);
   color: var(--on-surface);
   font-family: Roboto, system-ui, sans-serif;
