@@ -64,13 +64,12 @@ function createCard({ id, name, sound }) {
   card.type = 'button';
   card.className = 'card';
   card.dataset.animal = id;
+  card.setAttribute('aria-label', name);
 
   const image = document.createElement('img');
   image.src = `icons/${id}.svg`;
   image.alt = '';
-  const label = document.createElement('span');
-  label.textContent = name;
-  card.append(image, label);
+  card.append(image);
 
   let clip;
   const load = () => {

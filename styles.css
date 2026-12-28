@@ -102,9 +102,8 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
   min-width: 0;
-  padding: 16px 8px 12px;
+  padding: 16px 8px;
   border: 0;
   border-radius: 16px;
   background: var(--surface-container);
@@ -125,8 +124,6 @@ button:focus-visible {
   aspect-ratio: 1;
   pointer-events: none;
 }
-
-.card span { font-size: 14px; font-weight: 500; }
 
 .card.playing { background: var(--secondary-container); color: var(--on-secondary-container); }
 
