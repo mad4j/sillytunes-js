@@ -41,6 +41,18 @@ function addRipple(card, event) {
   card.append(ripple);
 }
 
+// Web Audio plays already decoded clips, while <audio> elements may still have
+// to load or wake up on the first tap.
+const audioContext = new AudioContext();
+// Keep iOS audible when the ringer switch is on silent.
+if (navigator.audioSession) navigator.audioSession.type = 'playback';
+
+async function loadClip(sound) {
+  const response = await fetch(`audio/${sound}.mp3`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return audioContext.decodeAudioData(await response.arrayBuffer());
+}
+
 function createCard({ id, name, sound }) {
   const card = document.createElement('button');
   card.type = 'button';
@@ -54,34 +66,57 @@ function createCard({ id, name, sound }) {
   label.textContent = name;
   card.append(image, label);
 
-  const audio = new Audio(`audio/${sound}.mp3`);
-  audio.preload = 'auto';
-
-  let frame;
-  const update = () => {
-    card.style.setProperty('--progress', audio.currentTime / audio.duration || 0);
-    frame = requestAnimationFrame(update);
+  let clip;
+  const load = () => {
+    clip = loadClip(sound);
+    // Forget failures, so that the next tap retries.
+    clip.catch(() => { clip = null; });
   };
+  load();
+
+  let source;
+  let frame;
+  let lastTap = 0;
   const stop = () => {
     cancelAnimationFrame(frame);
     card.classList.remove('playing');
     card.style.removeProperty('--progress');
+    if (!source) return;
+    source.onended = null;
+    source.stop();
+    source = null;
   };
-  audio.addEventListener('playing', () => {
-    cancelAnimationFrame(frame);
+  const play = (buffer) => {
+    stop();
+    source = audioContext.createBufferSource();
+    source.buffer = buffer;
+    source.connect(audioContext.destination);
+    source.onended = stop;
+    source.start();
     card.classList.add('playing');
+    const startedAt = audioContext.currentTime;
+    const update = () => {
+      const progress = (audioContext.currentTime - startedAt) / buffer.duration;
+      card.style.setProperty('--progress', Math.min(progress, 1));
+      frame = requestAnimationFrame(update);
+    };
     update();
-  });
-  audio.addEventListener('ended', stop);
-  audio.addEventListener('pause', stop);
+  };
 
-  card.addEventListener('click', (event) => {
+  card.addEventListener('click', async (event) => {
     addRipple(card, event);
-    if (audio.error) audio.load();
-    audio.currentTime = 0;
-    audio.play().catch((error) => {
-      if (error.name !== 'AbortError') showSnackbar(`Impossibile riprodurre: ${name}`);
-    });
+    const tap = ++lastTap;
+    // Autoplay policies require resuming synchronously within the tap.
+    const resumed = audioContext.resume();
+    if (!clip) load();
+    try {
+      const [buffer] = await Promise.all([clip, resumed]);
+      // Taps made while loading must not start the clip more than once.
+      if (tap === lastTap) play(buffer);
+    } catch (error) {
+      console.error(error);
+      showSnackbar(`Impossibile riprodurre: ${name}`);
+    }
   });
 
   return card;
