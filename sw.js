@@ -1,6 +1,7 @@
-// Bump the version whenever a cached file changes, so installed apps update.
+importScripts('version.js');
+
 const PREFIX = 'sillytunes-';
-const CACHE = `${PREFIX}v8`;
+const CACHE = `${PREFIX}v${self.APP_BUILD}`;
 
 const ANIMALS = ['cat', 'dog', 'cow', 'horse', 'pig', 'sheep', 'rooster', 'hen', 'frog', 'bird', 'crow', 'cricket',
   'donkey', 'duck', 'goat', 'owl', 'lion', 'elephant'];
@@ -13,6 +14,7 @@ const ASSETS = [
   'index.html',
   'styles.css',
   'app.js',
+  'version.js',
   'manifest.webmanifest',
   'favicon.png',
   'icons/apple-touch-icon.png',

@@ -163,6 +163,60 @@ document.addEventListener('fullscreenchange', () => {
   fullscreenButton.classList.toggle('active', Boolean(document.fullscreenElement));
 });
 
+const wakeLockButton = document.getElementById('wake-lock');
+let keepAwake = false;
+let wakeLock = null;
+wakeLockButton.hidden = !('wakeLock' in navigator);
+
+function setKeepAwake(enabled) {
+  keepAwake = enabled;
+  wakeLockButton.classList.toggle('active', enabled);
+  wakeLockButton.setAttribute('aria-pressed', enabled);
+  if (!enabled) {
+    wakeLock?.release();
+    wakeLock = null;
+  }
+}
+
+async function acquireWakeLock() {
+  try {
+    const sentinel = await navigator.wakeLock.request('screen');
+    // Toggled off, or already acquired by another call, while waiting.
+    if (!keepAwake || (wakeLock && !wakeLock.released)) {
+      sentinel.release();
+      return;
+    }
+    wakeLock = sentinel;
+    // The system may drop the lock (e.g. low battery). Hidden pages lose it too,
+    // but those get it back as soon as they are visible again.
+    sentinel.addEventListener('release', () => {
+      if (sentinel === wakeLock && document.visibilityState === 'visible') setKeepAwake(false);
+    });
+  } catch (error) {
+    console.error(error);
+    if (!keepAwake || document.visibilityState !== 'visible') return;
+    setKeepAwake(false);
+    showSnackbar('Impossibile tenere acceso lo schermo');
+  }
+}
+
+wakeLockButton.addEventListener('click', () => {
+  setKeepAwake(!keepAwake);
+  if (keepAwake) acquireWakeLock();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (keepAwake && document.visibilityState === 'visible') acquireWakeLock();
+});
+
+const about = document.getElementById('about');
+document.getElementById('version').textContent = `Versione ${APP_VERSION} (build ${APP_BUILD})`;
+document.getElementById('info').addEventListener('click', () => about.showModal());
+// The content covers the whole dialog, so only backdrop clicks target it.
+about.addEventListener('click', (event) => {
+  if (event.target === about) about.close();
+});
+
 if ('serviceWorker' in navigator) {
   let hasController = Boolean(navigator.serviceWorker.controller);
   let reloading = false;
@@ -178,7 +232,8 @@ if ('serviceWorker' in navigator) {
     location.reload();
   });
 
-  navigator.serviceWorker.register('sw.js').then((registration) => {
+  // Also check version.js, imported by the worker, without the HTTP cache.
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((registration) => {
     const offerUpdate = (worker) => {
       showSnackbar('Nuova versione disponibile', 'Aggiorna', () => worker.postMessage('skipWaiting'));
     };

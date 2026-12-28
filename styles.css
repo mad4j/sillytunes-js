@@ -78,8 +78,48 @@ button:focus-visible {
 
 .icon-button svg { width: 24px; height: 24px; fill: currentColor; }
 
-.icon-button:not(.active) .exit,
-.icon-button.active .enter { display: none; }
+.icon-button:not(.active) .on,
+.icon-button.active .off { display: none; }
+
+.toggle-button.active { background: var(--secondary-container); color: var(--on-secondary-container); }
+
+/* Keeps title and actions on one line on narrow phones. */
+@media (max-width: 440px) {
+  .actions { gap: 0; }
+  .actions .filled-tonal-button { width: 40px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+}
+
+.dialog {
+  width: min(360px, calc(100% - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  box-shadow: var(--elevation-2);
+}
+
+.dialog::backdrop { background: rgb(0 0 0 / .4); }
+
+.dialog form { display: flex; flex-direction: column; padding: 24px; overflow-wrap: anywhere; }
+
+.dialog h2 { margin: 0 0 8px; font-size: 24px; font-weight: 400; }
+
+.dialog p { margin: 8px 0 0; font-size: 14px; }
+
+.dialog a { color: var(--primary); }
+
+.text-button {
+  align-self: flex-end;
+  margin: 16px -12px -8px 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+}
 
 .top-app-bar h1 {
   margin: 0;
