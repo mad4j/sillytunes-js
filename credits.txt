@@ -15,3 +15,8 @@ hen_cluck      http://www.freesound.org/people/felix.blume/sounds/187549/
 crow_caw       http://www.freesound.org/people/nigelcoop/sounds/75162/
 bird_chirp     http://www.freesound.org/people/urupin/sounds/122616/
 cricket_chirp  http://www.freesound.org/people/Mark_Ian/sounds/162786/
+
+Sounds (donkey_bray, duck_quack, goat_bleat, owl_hoot, lion_roar, elephant_trumpet)
+Tux Paint stamps (tuxpaint-stamps 2022.06.04), by Bill Kendrick and contributors, converted to MP3
+https://tuxpaint.org
+License: GPL-2, https://www.gnu.org/licenses/old-licenses/gpl-2.0.html

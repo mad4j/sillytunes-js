@@ -12,6 +12,12 @@ const ANIMALS = [
   { id: 'bird', name: 'Uccellino', sound: 'bird_chirp' },
   { id: 'crow', name: 'Corvo', sound: 'crow_caw' },
   { id: 'cricket', name: 'Grillo', sound: 'cricket_chirp' },
+  { id: 'donkey', name: 'Asino', sound: 'donkey_bray' },
+  { id: 'duck', name: 'Anatra', sound: 'duck_quack' },
+  { id: 'goat', name: 'Capra', sound: 'goat_bleat' },
+  { id: 'owl', name: 'Gufo', sound: 'owl_hoot' },
+  { id: 'lion', name: 'Leone', sound: 'lion_roar' },
+  { id: 'elephant', name: 'Elefante', sound: 'elephant_trumpet' },
 ];
 
 const snackbar = document.getElementById('snackbar');
