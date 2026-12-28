@@ -1,6 +1,6 @@
 // Bump the version whenever a cached file changes, so installed apps update.
 const PREFIX = 'sillytunes-';
-const CACHE = `${PREFIX}v6`;
+const CACHE = `${PREFIX}v7`;
 
 const ANIMALS = ['cat', 'dog', 'cow', 'horse', 'pig', 'sheep', 'rooster', 'hen', 'frog', 'bird', 'crow', 'cricket',
   'donkey', 'duck', 'goat', 'owl', 'lion', 'elephant'];

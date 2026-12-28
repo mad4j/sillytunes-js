@@ -2,6 +2,7 @@
 SillyTunes revisited: tap an animal and hear its call.
 
 Installable Progressive Web App with a Material Design 3 interface (light and dark theme) that works offline.
+All animals fit on one screen without scrolling, with a fullscreen button where the browser supports it.
 No build step: <https://mad4j.github.io/sillytunes-js/>
 
 ## Run locally

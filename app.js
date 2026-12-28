@@ -145,6 +145,24 @@ installButton.addEventListener('click', () => {
 
 window.addEventListener('appinstalled', () => { installButton.hidden = true; });
 
+const fullscreenButton = document.getElementById('fullscreen');
+// Not available everywhere, e.g. Safari on iPhone.
+fullscreenButton.hidden = !document.fullscreenEnabled;
+
+fullscreenButton.addEventListener('click', () => {
+  const toggled = document.fullscreenElement
+    ? document.exitFullscreen()
+    : document.documentElement.requestFullscreen();
+  toggled.catch((error) => console.error(error));
+});
+
+document.addEventListener('fullscreenchange', () => {
+  const label = document.fullscreenElement ? 'Esci da schermo intero' : 'Schermo intero';
+  fullscreenButton.setAttribute('aria-label', label);
+  fullscreenButton.title = label;
+  fullscreenButton.classList.toggle('active', Boolean(document.fullscreenElement));
+});
+
 if ('serviceWorker' in navigator) {
   let hasController = Boolean(navigator.serviceWorker.controller);
   let reloading = false;
