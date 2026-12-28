@@ -1,6 +1,5 @@
 Animal artwork (icons/*.svg)
-Noto Emoji, Copyright Google Inc., Apache License 2.0 (see icons/LICENSE-noto-emoji.txt)
-https://github.com/googlefonts/noto-emoji
+Original drawings made for SillyTunes, in the style of the first version's cartoon icons
 
 App icon (cow)
 http://downloadicons.net
