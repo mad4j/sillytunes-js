@@ -1,70 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
-
-  <title>SillyTunes</title>
   <meta charset="utf-8">
-  <meta name="description" content="">
-  <meta name="author" content="">
-
-  <!--meta name="viewport" content="width=device-width, height=device-height"-->
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SillyTunes</title>
+  <meta name="description" content="Tocca un animale e ascolta il suo verso. Funziona anche offline.">
+  <meta name="theme-color" content="#f7fbf1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10140f" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="favicon.png">
-
-  <style>
-
-    body, html {
-      height: 100%;
-      margin: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .container {
-      
-      text-align: center; 
-    }
-  </style>
-
-  <audio id="cat" src="audio/cat_meow.mp3"></audio>
-  <audio id="cow" src="audio/cow_moo.mp3"></audio>
-  <audio id="horse" src="audio/horse_neigh.mp3"></audio>
-  <audio id="rooster" src="audio/rooster.mp3"></audio>
-  <audio id="sheep" src="audio/sheep_bleat.mp3"></audio>
-  <audio id="pig" src="audio/pig_oink.mp3"></audio>
-  
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
-
 <body>
+  <header class="top-app-bar">
+    <h1>SillyTunes</h1>
+    <button id="install" class="filled-tonal-button" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+      Installa
+    </button>
+  </header>
 
-    <div class="container">
-      <button onclick="document.getElementById('cat').play()">
-        <img src="icons/cat.png"/>
-      </button>
+  <main id="animals" class="grid" aria-label="Animali"></main>
 
-      <button onclick="document.getElementById('cow').play()">
-        <img src="icons/cow.png"/>
-      </button>
+  <div id="snackbar" class="snackbar" role="status" hidden>
+    <span></span>
+    <button type="button" hidden></button>
+  </div>
 
-      <button onclick="document.getElementById('horse').play()">
-        <img src="icons/horse.png"/>
-      </button>
-
-      <br/>
-
-      <button onclick="document.getElementById('pig').play()">
-        <img src="icons/pig.png"/>
-      </button>
-
-      <button onclick="document.getElementById('rooster').play()">
-        <img src="icons/rooster.png"/>
-      </button>
-
-      <button onclick="document.getElementById('sheep').play()">
-        <img src="icons/sheep.png"/>
-      </button>
-    </div>
+  <noscript>Attiva JavaScript per ascoltare gli animali.</noscript>
 </body>
-
 </html>

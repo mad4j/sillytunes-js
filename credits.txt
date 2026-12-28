@@ -1,1 +1,18 @@
+Animal artwork (icons/*.svg)
+Noto Emoji, Copyright Google Inc., Apache License 2.0 (see icons/LICENSE-noto-emoji.txt)
+https://github.com/googlefonts/noto-emoji
+
+App icon (cow)
 http://downloadicons.net
+
+Original sounds (cat, cow, horse, pig, rooster, sheep)
+http://soundbible.com/
+
+Other sounds: CC0 Freesound recordings, taken from the ESC-50 dataset and trimmed/normalized
+https://github.com/karolpiczak/ESC-50
+dog_bark       http://www.freesound.org/people/Heigh-hoo/sounds/30226/
+frog_croak     http://www.freesound.org/people/maphill/sounds/187201/
+hen_cluck      http://www.freesound.org/people/felix.blume/sounds/187549/
+crow_caw       http://www.freesound.org/people/nigelcoop/sounds/75162/
+bird_chirp     http://www.freesound.org/people/urupin/sounds/122616/
+cricket_chirp  http://www.freesound.org/people/Mark_Ian/sounds/162786/
